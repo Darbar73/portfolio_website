@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My Portfolio</title>
+    <title>{{ info.name }}'s Portfolio</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -25,13 +25,26 @@
                 {% endfor %}
             </ul>
         </section>
-
+        
+        <section class="certificates">
+            <h2>Certifications</h2>
+            <div class="cert-grid">
+                {% for cert in info.certificates %}
+                <div class="cert-card">
+                    
+                    <h3>{{ cert.title }}</h3>
+                    
+                    <a href="{{ cert.link }}" target="_blank" class="verify-btn">Verify Credential →</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
         <section class="contact">
             <h2>Contact Me</h2>
             <form action="/contact" method="POST">
                 <input type="text" name="name" placeholder="Your Name" required>
                 <br>
-          <textarea name="message" placeholder="Your message" required></textarea>
+                <textarea name="message" placeholder="Your Message" required></textarea>
                 <br>
                 <button type="submit">Send Message</button>
             </form>
